@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Enter Product — Aurélie</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:   #faf7f2;
+      --ivory:   #f2ece0;
+      --gold:    #b8965a;
+      --gold-lt: #d4b07a;
+      --dark:    #1c1814;
+      --mid:     #5a5248;
+      --lt:      #aba298;
+      --border:  rgba(184,150,90,0.22);
+      --border-focus: rgba(184,150,90,0.65);
+      --white:   #fff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      background: var(--cream);
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    /* ── Top bar ─────────────────────────── */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 7vw;
+      height: 52px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--lt);
+    }
+
+    /* ── Header ──────────────────────────── */
+    header {
+      padding: 3.5rem 7vw 0;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: end;
+      gap: 2rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 2.5rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+    nav a { text-decoration: none; color: inherit; transition: color 0.2s; }
+    nav a:hover { color: var(--gold); }
+
+    .logo { text-align: center; }
+    .logo-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--dark);
+    }
+    .logo-sub {
+      font-size: 0.6rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-top: 0.3rem;
+    }
+
+    .nav-right {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 2rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+    .nav-right a { text-decoration: none; color: inherit; transition: color 0.2s; }
+    .nav-right a:hover { color: var(--gold); }
+
+    /* ── Page Hero ───────────────────────── */
+    .page-hero {
+      text-align: center;
+      padding: 5rem 7vw 4rem;
+      position: relative;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%; transform: translateX(-50%);
+      width: 1px;
+      height: 3rem;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+    .hero-eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+      color: var(--dark);
+      margin-bottom: 1rem;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-sub {
+      font-size: 0.78rem;
+      color: var(--lt);
+      letter-spacing: 0.08em;
+      line-height: 1.7;
+    }
+    .hero-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.8rem auto 0;
+      max-width: 300px;
+    }
+    .hero-rule::before,
+    .hero-rule::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .hero-rule span {
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--lt);
+    }
+
+    /* ── Form container ──────────────────── */
+    .form-wrap {
+      max-width: 720px;
+      margin: 0 auto 6rem;
+      padding: 0 7vw;
+    }
+
+    /* ── Section label ───────────────────── */
+    .form-section {
+      margin-bottom: 3rem;
+    }
+
+    .section-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── Field ───────────────────────────── */
+    .field {
+      margin-bottom: 1.6rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 0.6rem;
+    }
+
+    .field label .optional {
+      color: var(--lt);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      text-transform: none;
+      margin-left: 0.4em;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-bottom: 1px solid rgba(184,150,90,0.4);
+      color: var(--dark);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 0.88rem;
+      letter-spacing: 0.03em;
+      padding: 0.85rem 1rem;
+      outline: none;
+      transition: border-color 0.25s, background 0.25s;
+      appearance: none;
+      -webkit-appearance: none;
+      border-radius: 0;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: var(--lt);
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color: var(--border-focus);
+      background: #fff;
+      border-bottom-color: var(--gold);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 100px;
+      line-height: 1.6;
+    }
+
+    /* custom select arrow */
+    .select-wrap {
+      position: relative;
+    }
+    .select-wrap::after {
+      content: '◆';
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.45rem;
+      color: var(--gold);
+      pointer-events: none;
+    }
+
+    /* two-col row */
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    /* ── Image preview ───────────────────── */
+    .img-preview {
+      margin-top: 0.8rem;
+      display: none;
+      align-items: center;
+      gap: 1rem;
+    }
+    .img-preview.visible { display: flex; }
+    .img-preview img {
+      width: 60px;
+      height: 75px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+    .img-preview-label {
+      font-size: 0.68rem;
+      color: var(--lt);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── Hint text ───────────────────────── */
+    .field-hint {
+      margin-top: 0.45rem;
+      font-size: 0.66rem;
+      color: var(--lt);
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+    }
+
+    /* ── Submit area ─────────────────────── */
+    .submit-area {
+      margin-top: 3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .submit-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 0.5rem;
+    }
+
+    .submit-btn {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--cream);
+      background: var(--dark);
+      border: 1px solid var(--dark);
+      padding: 1rem 3.5rem;
+      cursor: pointer;
+      transition: background 0.25s, border-color 0.25s, opacity 0.2s;
+      position: relative;
+      min-width: 220px;
+    }
+    .submit-btn:hover:not(:disabled) {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+    .submit-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .submit-btn .btn-text { transition: opacity 0.2s; }
+    .submit-btn .btn-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .submit-btn.loading .btn-text { opacity: 0; }
+    .submit-btn.loading .btn-loading { opacity: 1; }
+
+    /* loading dots */
+    .dot-pulse {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .dot-pulse span {
+      width: 4px;
+      height: 4px;
+      background: var(--cream);
+      border-radius: 50%;
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+    .dot-pulse span:nth-child(2) { animation-delay: 0.2s; }
+    .dot-pulse span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes pulse {
+      0%, 80%, 100% { transform: scale(0.7); opacity: 0.5; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+
+    .back-link {
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--lt);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--gold); }
+
+    /* ── Success overlay ─────────────────── */
+    .success-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(28,24,20,0.72);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.4s ease;
+    }
+    .success-overlay.visible { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .success-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      padding: 4rem 4.5rem;
+      text-align: center;
+      max-width: 440px;
+      width: 90%;
+      animation: riseIn 0.5s cubic-bezier(.22,.68,0,1.2) both;
+    }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .success-icon {
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.8rem;
+      font-size: 1.1rem;
+      color: var(--gold);
+    }
+
+    .success-eyebrow {
+      font-size: 0.58rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .success-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--dark);
+      margin-bottom: 0.8rem;
+    }
+
+    .success-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .success-body {
+      font-size: 0.78rem;
+      color: var(--lt);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .success-progress {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .success-progress-bar {
+      position: absolute;
+      left: 0; top: 0;
+      height: 100%;
+      background: var(--gold);
+      animation: progressFill 3s linear forwards;
+    }
+    @keyframes progressFill {
+      from { width: 0%; }
+      to   { width: 100%; }
+    }
+
+    .success-note {
+      margin-top: 0.8rem;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      color: var(--lt);
+    }
+
+    /* ── Footer ──────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 7vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--lt);
+    }
+    footer .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      letter-spacing: 0.2em;
+      color: var(--dark);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Success overlay -->
+  <div class="success-overlay" id="successOverlay">
+    <div class="success-card">
+      <div class="success-icon">◆</div>
+      <p class="success-eyebrow">Submission Received</p>
+      <h2 class="success-title">Product <em>Added</em></h2>
+      <p class="success-body">Your product has been submitted successfully and will appear in the collection shortly.</p>
+      <div class="success-progress">
+        <div class="success-progress-bar" id="progressBar"></div>
+      </div>
+      <p class="success-note">Returning to collection…</p>
+    </div>
+  </div>
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <span>Free delivery on orders over $500</span>
+    <span>Complimentary gift wrapping available</span>
+    <span>International shipping worldwide</span>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <nav>
+      <a href="index.html">Collections</a>
+      <a href="#">New Arrivals</a>
+      <a href="#">Sale</a>
+    </nav>
+    <div class="logo">
+      <a href="index.html" style="text-decoration:none;">
+        <div class="logo-mark">Aurélie</div>
+        <span class="logo-sub">Maison de Luxe</span>
+      </a>
+    </div>
+    <div class="nav-right">
+      <a href="#">Journal</a>
+      <a href="#">Atelier</a>
+      <a href="#">Contact</a>
+    </div>
+  </header>
+
+  <!-- Page hero -->
+  <section class="page-hero">
+    <p class="hero-eyebrow">Curation Portal</p>
+    <h1 class="hero-title">Enter a New<br/><em>Piece</em></h1>
+    <p class="hero-sub">Complete the form below to add a product to the collection.</p>
+    <div class="hero-rule">
+      <span>All fields required unless marked optional</span>
+    </div>
+  </section>
+
+  <!-- Form -->
+  <div class="form-wrap">
+
+    <!-- Section: Identity -->
+    <div class="form-section">
+      <p class="section-label">Product Identity</p>
+
+      <div class="field">
+        <label for="name">Product Name</label>
+        <input type="text" id="name" name="name" placeholder="e.g. Silk Scarf No. 4" autocomplete="off" required/>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="category">Category</label>
+          <div class="select-wrap">
+            <select id="category" name="category" required>
+              <option value="" disabled selected>Select a category</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Apparel">Apparel</option>
+              <option value="Jewellery">Jewellery</option>
+              <option value="Home">Home</option>
+              <option value="Fragrance">Fragrance</option>
+              <option value="Objects">Objects</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="badge">Badge <span class="optional">optional</span></label>
+          <input type="text" id="badge" name="badge" placeholder="e.g. New Arrival, Limited"/>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" placeholder="A concise, evocative description of the piece…" required></textarea>
+      </div>
+    </div>
+
+    <!-- Section: Pricing -->
+    <div class="form-section">
+      <p class="section-label">Pricing</p>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="price">Price (USD)</label>
+          <input type="number" id="price" name="price" placeholder="e.g. 1200" min="0" step="0.01" required/>
+          <p class="field-hint">Enter numeric value only, without currency symbol.</p>
+        </div>
+        <div class="field">
+          <label for="original">Original Price <span class="optional">optional</span></label>
+          <input type="number" id="original" name="original" placeholder="e.g. 1800" min="0" step="0.01"/>
+          <p class="field-hint">Leave blank if no discount applies.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section: Image -->
+    <div class="form-section">
+      <p class="section-label">Product Image</p>
+
+      <div class="field">
+        <label for="img">Image URL</label>
+        <input type="url" id="img" name="img" placeholder="https://example.com/image.jpg" required/>
+        <p class="field-hint">Paste a direct link to the product image. Recommended aspect ratio 4:5.</p>
+        <div class="img-preview" id="imgPreview">
+          <img id="imgPreviewEl" src="" alt="Preview"/>
+          <span class="img-preview-label">Image preview</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="submit-area">
+      <div class="submit-divider"></div>
+      <button class="submit-btn" id="submitBtn" type="button" onclick="handleSubmit()">
+        <span class="btn-text">Submit Product</span>
+        <span class="btn-loading">
+          <span class="dot-pulse"><span></span><span></span><span></span></span>
+        </span>
+      </button>
+      <a href="index.html" class="back-link">← Return to collection</a>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <span class="footer-logo">Aurélie</span>
+    <span>© 2026 Aurélie. All rights reserved.</span>
+    <span>Curation portal</span>
+  </footer>
+
+  <script>
+    // ── Google Apps Script Web App URL ────────────────────────────────────────
+    const WEB_APP_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+
+    // ── Image URL live preview ─────────────────────────────────────────────────
+    const imgInput = document.getElementById('img');
+    const imgPreview = document.getElementById('imgPreview');
+    const imgPreviewEl = document.getElementById('imgPreviewEl');
+    let previewDebounce;
+
+    imgInput.addEventListener('input', () => {
+      clearTimeout(previewDebounce);
+      previewDebounce = setTimeout(() => {
+        const url = imgInput.value.trim();
+        if (!url) {
+          imgPreview.classList.remove('visible');
+          return;
+        }
+        imgPreviewEl.onload = () => imgPreview.classList.add('visible');
+        imgPreviewEl.onerror = () => imgPreview.classList.remove('visible');
+        imgPreviewEl.src = url;
+      }, 600);
+    });
+
+    // ── Submit handler ─────────────────────────────────────────────────────────
+    async function handleSubmit() {
+      // Gather values
+      const fields = {
+        name:        document.getElementById('name').value.trim(),
+        category:    document.getElementById('category').value.trim(),
+        badge:       document.getElementById('badge').value.trim(),
+        description: document.getElementById('description').value.trim(),
+        price:       document.getElementById('price').value.trim(),
+        original:    document.getElementById('original').value.trim(),
+        img:         document.getElementById('img').value.trim(),
+      };
+
+      // Basic validation
+      const required = ['name', 'category', 'description', 'price', 'img'];
+      for (const key of required) {
+        if (!fields[key]) {
+          const el = document.getElementById(key);
+          el.focus();
+          el.style.borderBottomColor = '#c0392b';
+          setTimeout(() => el.style.borderBottomColor = '', 2000);
+          return;
+        }
+      }
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.classList.add('loading');
+
+      // Build URL params matching the Google Sheet column names
+      const params = new URLSearchParams();
+      Object.entries(fields).forEach(([k, v]) => params.append(k, v));
+
+      try {
+        const response = await fetch(`${WEB_APP_URL}?${params.toString()}`, {
+          method: 'GET',
+          mode: 'no-cors',   // Apps Script GET — no-cors is standard for GitHub Pages
+        });
+
+        // Show success (no-cors means we can't read response, so treat as success)
+        showSuccess();
+
+      } catch (err) {
+        btn.disabled = false;
+        btn.classList.remove('loading');
+        // Show inline error message
+        const errDiv = document.createElement('p');
+        errDiv.style.cssText = 'text-align:center;font-size:0.72rem;letter-spacing:0.08em;color:#c0392b;margin-top:0.5rem;';
+        errDiv.textContent = 'Submission failed. Please check your connection and try again.';
+        const submitArea = document.querySelector('.submit-area');
+        const existing = submitArea.querySelector('.err-msg');
+        if (existing) existing.remove();
+        errDiv.className = 'err-msg';
+        submitArea.insertBefore(errDiv, submitArea.lastElementChild);
+      }
+    }
+
+    function showSuccess() {
+      const overlay = document.getElementById('successOverlay');
+      overlay.classList.add('visible');
+      // Restart progress bar animation
+      const bar = document.getElementById('progressBar');
+      bar.style.animation = 'none';
+      bar.offsetHeight; // reflow
+      bar.style.animation = '';
+      // Redirect after 3.2 seconds
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 3200);
+    }
+  </script>
+
+</body>
+</html>

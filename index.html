@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Collection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:   #faf7f2;
+      --ivory:   #f2ece0;
+      --gold:    #b8965a;
+      --gold-lt: #d4b07a;
+      --dark:    #1c1814;
+      --mid:     #5a5248;
+      --lt:      #aba298;
+      --border:  rgba(184,150,90,0.22);
+      --white:   #fff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      background: var(--cream);
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    /* ── Top bar ─────────────────────────── */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 7vw;
+      height: 52px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--lt);
+    }
+
+    /* ── Header ──────────────────────────── */
+    header {
+      padding: 3.5rem 7vw 0;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: end;
+      gap: 2rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 2.5rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+    nav a { text-decoration: none; color: inherit; transition: color 0.2s; }
+    nav a:hover { color: var(--gold); }
+
+    .logo {
+      text-align: center;
+    }
+    .logo-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--dark);
+    }
+    .logo-sub {
+      font-size: 0.6rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-top: 0.3rem;
+    }
+
+    .nav-right {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 2rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+    .nav-right a { text-decoration: none; color: inherit; transition: color 0.2s; }
+    .nav-right a:hover { color: var(--gold); }
+
+    /* ── Enter Product Button ─────────────── */
+    .add-product-btn {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cream);
+      background: var(--dark);
+      border: 1px solid var(--dark);
+      padding: 0.5rem 1.1rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.25s, border-color 0.25s, color 0.25s;
+      white-space: nowrap;
+    }
+    .add-product-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--cream);
+    }
+    .add-product-btn .btn-plus {
+      margin-right: 0.4em;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+
+    /* ── Hero Banner ─────────────────────── */
+    .hero {
+      text-align: center;
+      padding: 5rem 7vw 4rem;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%; transform: translateX(-50%);
+      width: 1px;
+      height: 3rem;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+      color: var(--dark);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.6rem auto 0;
+      max-width: 260px;
+    }
+    .hero-rule::before,
+    .hero-rule::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .hero-rule span {
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--lt);
+    }
+
+    /* ── Grid ────────────────────────────── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin: 0 7vw 5rem;
+    }
+
+    /* ── Card ────────────────────────────── */
+    .card {
+      background: var(--cream);
+      cursor: pointer;
+      overflow: hidden;
+      animation: riseIn 0.7s cubic-bezier(.22,.68,0,1.2) both;
+    }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card:nth-child(1) { animation-delay: 0.08s; }
+    .card:nth-child(2) { animation-delay: 0.16s; }
+    .card:nth-child(3) { animation-delay: 0.24s; }
+    .card:nth-child(4) { animation-delay: 0.32s; }
+    .card:nth-child(5) { animation-delay: 0.40s; }
+    .card:nth-child(6) { animation-delay: 0.48s; }
+    .card:nth-child(7) { animation-delay: 0.56s; }
+    .card:nth-child(8) { animation-delay: 0.64s; }
+
+    .card-image {
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      position: relative;
+      background: var(--ivory);
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(.25,.46,.45,.94), filter 0.5s ease;
+      filter: brightness(0.97) saturate(0.88);
+      display: block;
+    }
+
+    .card:hover .card-image img {
+      transform: scale(1.07);
+      filter: brightness(1) saturate(1);
+    }
+
+    /* gold overlay shimmer on hover */
+    .card-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, rgba(184,150,90,0.12) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+    .card:hover .card-image::after { opacity: 1; }
+
+    .card-badge {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.2rem;
+      background: var(--dark);
+      color: #e8d9bb;
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+    }
+
+    .card-num {
+      position: absolute;
+      bottom: 1.2rem;
+      left: 1.2rem;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 0.04em;
+    }
+
+    .card-body {
+      padding: 1.4rem 1.6rem 1.8rem;
+      border-top: 1px solid var(--border);
+      position: relative;
+    }
+
+    /* thin gold accent line */
+    .card-body::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 1.6rem;
+      width: 2rem;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .card:hover .card-body::before { transform: scaleX(1); }
+
+    .card-cat {
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .card-desc {
+      font-size: 0.76rem;
+      color: var(--lt);
+      line-height: 1.6;
+      margin-bottom: 1.2rem;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .price-wrap { display: flex; align-items: baseline; gap: 0.5rem; }
+
+    .price {
+      font-family: 'Jost', sans-serif;
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--dark);
+    }
+
+    .price-original {
+      font-size: 0.78rem;
+      color: var(--lt);
+      text-decoration: line-through;
+    }
+
+    .enquire-btn {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 0.45rem 1rem;
+      cursor: pointer;
+      transition: background 0.25s, border-color 0.25s, color 0.25s;
+    }
+    .enquire-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--cream);
+    }
+
+    /* ── Marquee strip ───────────────────── */
+    .marquee-wrap {
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 0;
+      margin-bottom: 4rem;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      gap: 3rem;
+      animation: marquee 28s linear infinite;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .marquee-item {
+      font-size: 0.62rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--lt);
+    }
+    .marquee-item .dot {
+      color: var(--gold);
+      margin-right: 0.4rem;
+    }
+
+    /* ── Footer ──────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 7vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--lt);
+    }
+
+    footer .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      letter-spacing: 0.2em;
+      color: var(--dark);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top announcement bar -->
+  <div class="topbar">
+    <span>Free delivery on orders over $500</span>
+    <span>Complimentary gift wrapping available</span>
+    <span>International shipping worldwide</span>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <nav>
+      <a href="#">Collections</a>
+      <a href="#">New Arrivals</a>
+      <a href="#">Sale</a>
+    </nav>
+    <div class="logo">
+      <div class="logo-mark">Aurélie</div>
+      <span class="logo-sub">Maison de Luxe</span>
+    </div>
+    <div class="nav-right">
+      <a href="#">Journal</a>
+      <a href="#">Atelier</a>
+      <a href="#">Contact</a>
+      <a href="add-product.html" class="add-product-btn"><span class="btn-plus">+</span>Enter Product</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <p class="hero-eyebrow">Autumn / Winter 2026</p>
+    <h1 class="hero-title">The Art of<br/><em>Considered Living</em></h1>
+    <div class="hero-rule">
+      <span>8 pieces</span>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-wrap">
+    <div class="marquee-track" id="marquee"></div>
+  </div>
+
+  <!-- Grid -->
+  <div class="grid" id="grid"></div>
+
+  <!-- Footer -->
+  <footer>
+    <span class="footer-logo">Aurélie</span>
+    <span>© 2026 Aurélie. All rights reserved.</span>
+    <span>Replace sample products with your own inventory.</span>
+  </footer>
+
+  <script>
+    const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSTUvsKZB_8mCjwPFhT2zLdcef-VglHpvKw_kVtcYk3YC2NkMouqwcJQsbKtHF_A_y4jYUwEyY9tsjT/pub?output=csv';
+
+    /* ── CSV parser (handles quoted fields with commas) ── */
+    function parseCSV(text) {
+      const lines = text.trim().split('\n');
+      const headers = splitRow(lines[0]).map(h => h.trim().toLowerCase());
+      return lines.slice(1).filter(l => l.trim()).map(line => {
+        const vals = splitRow(line);
+        const obj = {};
+        headers.forEach((h, i) => obj[h] = (vals[i] || '').trim());
+        return obj;
+      });
+    }
+
+    function splitRow(row) {
+      const result = [];
+      let cur = '', inQ = false;
+      for (let i = 0; i < row.length; i++) {
+        const ch = row[i];
+        if (ch === '"') { inQ = !inQ; }
+        else if (ch === ',' && !inQ) { result.push(cur); cur = ''; }
+        else { cur += ch; }
+      }
+      result.push(cur);
+      return result;
+    }
+
+    /* ── Render Grid ── */
+    const grid = document.getElementById('grid');
+
+    function renderGrid(products) {
+      grid.innerHTML = '';
+      const heroRule = document.querySelector('.hero-rule span');
+      if (heroRule) heroRule.textContent = `${products.length} piece${products.length !== 1 ? 's' : ''}`;
+
+      products.forEach((p, i) => {
+        const price = parseFloat(p.price);
+        const original = parseFloat(p.original);
+        const num = String(i + 1).padStart(2, '0');
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="card-image">
+            <img src="${p.img}" alt="${p.name}" loading="lazy"/>
+            ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ''}
+            <span class="card-num">${num}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-cat">${p.category || p.cat || ''}</div>
+            <div class="card-name">${p.name}</div>
+            <div class="card-desc">${p.description || p.desc || ''}</div>
+            <div class="card-footer">
+              <div class="price-wrap">
+                <span class="price">$${isNaN(price) ? p.price : price.toLocaleString()}</span>
+                ${(!isNaN(original) && original) ? `<span class="price-original">$${original.toLocaleString()}</span>` : ''}
+              </div>
+              <button class="enquire-btn">Enquire</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function showError(msg) {
+      grid.innerHTML = `<div style="padding:3rem 2rem;text-align:center;color:var(--lt);font-size:0.8rem;letter-spacing:0.1em;">${msg}</div>`;
+    }
+
+    /* ── Loading state ── */
+    grid.innerHTML = `<div style="padding:3rem 2rem;text-align:center;color:var(--lt);font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;grid-column:1/-1;">Loading collection…</div>`;
+
+    fetch(CSV_URL)
+      .then(r => { if (!r.ok) throw new Error('Network error'); return r.text(); })
+      .then(text => {
+        const products = parseCSV(text);
+        if (!products.length) { showError('No products found in sheet.'); return; }
+        renderGrid(products);
+      })
+      .catch(() => showError('Unable to load products. Please check the sheet is published and try again.'));
+
+    /* ── Marquee ── */
+    const phrases = [
+      "Free returns within 30 days",
+      "Crafted by artisans",
+      "Sustainably sourced materials",
+      "Exclusive to Aurélie",
+      "Certificate of authenticity included",
+      "Handmade in limited quantities",
+    ];
+    const track = document.getElementById('marquee');
+    // duplicate for seamless loop
+    [...phrases, ...phrases].forEach(txt => {
+      const span = document.createElement('span');
+      span.className = 'marquee-item';
+      span.innerHTML = `<span class="dot">◆</span>${txt}`;
+      track.appendChild(span);
+    });
+  </script>
+
+</body>
+</html>
